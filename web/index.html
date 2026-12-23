@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4">
+  <title>Daymark — Timesheet</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/report.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Daymark home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>daymark<span class="brand-period">.</span></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav aria-label="Main navigation">
+        <a class="nav-item active" href="#overview"><span class="nav-icon">◫</span> Overview</a>
+        <a class="nav-item" href="#timesheet"><span class="nav-icon">▤</span> Timesheet</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note-icon">✳</div>
+        <p class="sidebar-note-title">Make every hour count.</p>
+        <p class="sidebar-note-copy">A little consistency goes a long way.</p>
+        <div class="sidebar-footer"><span class="status-dot"></span> Saved locally on this device</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><strong>Timesheet</strong></div>
+        <div class="topbar-right"><span class="local-label"><span class="status-dot"></span> Private &amp; local</span><div class="avatar" aria-label="Your account">Y</div></div>
+      </header>
+
+      <section class="page-heading" id="overview">
+        <div>
+          <p class="eyebrow">YOUR WORK, IN BALANCE</p>
+          <h1>Good work deserves <span>a clear picture.</span></h1>
+          <p class="page-subtitle">Track your hours, stay on pace, and know where you stand.</p>
+        </div>
+        <div class="month-picker-wrap">
+          <label for="monthPicker">MONTH</label>
+          <div class="month-picker"><button id="prevMonth" class="month-arrow" type="button" aria-label="Previous month">‹</button><input id="monthPicker" type="month" aria-label="Choose month"><button id="nextMonth" class="month-arrow" type="button" aria-label="Next month">›</button></div>
+        </div>
+      </section>
+
+      <section class="summary-grid" aria-label="Monthly summary">
+        <article class="summary-card card-expected">
+          <div class="card-top"><span class="card-label">EXPECTED SO FAR</span><span class="card-icon icon-lilac">◎</span></div>
+          <div class="metric" id="expectedValue">—</div>
+          <div class="card-foot"><span class="metric-caption">9h for each working day</span><span class="metric-tag" id="eligibleDays">— days</span></div>
+        </article>
+        <article class="summary-card card-actual">
+          <div class="card-top"><span class="card-label">ACTUAL HOURS</span><span class="card-icon icon-green">↗</span></div>
+          <div class="metric" id="actualValue">—</div>
+          <div class="card-foot"><span class="metric-caption">Hours logged to date</span><span class="metric-tag soft-green">This month</span></div>
+        </article>
+        <article class="summary-card card-balance">
+          <div class="card-top"><span class="card-label">BALANCE</span><span class="card-icon icon-orange">◷</span></div>
+          <div class="metric" id="balanceValue">—</div>
+          <div class="card-foot"><span class="metric-caption" id="balanceCaption">Against your 9h target</span><span class="metric-tag" id="balanceTag">—</span></div>
+        </article>
+        <article class="summary-card card-average">
+          <div class="card-top"><span class="card-label">DAILY AVERAGE</span><span class="card-icon icon-blue">⌁</span></div>
+          <div class="metric" id="averageValue">—</div>
+          <div class="card-foot"><span class="metric-caption">Per working day so far</span><span class="metric-tag soft-blue">Target 9h</span></div>
+        </article>
+      </section>
+
+      <section class="pace-panel" aria-label="Monthly pace">
+        <div class="pace-icon">✦</div>
+        <div class="pace-copy"><strong id="paceTitle">Your month at a glance</strong><span id="paceDescription">Loading your timesheet summary…</span></div>
+        <div class="pace-stat"><span>REMAINING WORKDAYS</span><strong id="remainingDays">—</strong></div>
+        <div class="pace-stat pace-required"><span>PACE NEEDED</span><strong id="requiredPace">—</strong></div>
+      </section>
+
+      <section class="timesheet-section" id="timesheet">
+        <div class="section-heading">
+          <div><p class="eyebrow">DAY BY DAY</p><h2>Your timesheet</h2><p class="section-subtitle">Log your in and out time. Weekends are excluded by default.</p></div>
+          <div class="report-actions" aria-label="Download monthly report">
+            <a id="exportExcel" class="export-button" href="#" download>Download Excel</a>
+            <a id="exportPDF" class="export-button export-secondary" href="#" download>Download PDF</a>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>DATE</th><th>DAY TYPE</th><th>IN TIME</th><th>OUT TIME</th><th>BREAK</th><th>HOURS</th><th>DAY BALANCE</th><th aria-label="Actions"></th></tr></thead>
+            <tbody id="timesheetBody"><tr><td class="loading-cell" colspan="8"><span class="spinner"></span> Loading your timesheet…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="table-footer"><span id="tableSummary">—</span><span class="footer-note">Changes are stored on this device</span></div>
+      </section>
+      <footer class="page-footer"><span>Daymark Timesheet</span><span>9h target · Working days only</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
